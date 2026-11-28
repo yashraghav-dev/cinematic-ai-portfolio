@@ -20,6 +20,10 @@ const categories = [
   { id: "programming", label: "Programming" },
   { id: "analytics", label: "Data Analytics" },
   { id: "ai", label: "AI & Machine Learning" },
+
+  { id: "genai", label: "Generative AI" },
+  { id: "rag", label: "RAG & Vector Databases" },
+  { id: "xai", label: "Explainable AI" },
   { id: "tools", label: "Tools & Visualization" },
 ];
 
@@ -200,14 +204,196 @@ const skills = [
     application:
       "Supports iterative analysis, experiments, and documentation.",
   },
+{
+  "name": "Large Language Models",
+  "category": "genai",
+  "symbol": "LLM",
+  "color": "#c084fc",
+  "description": "Integrating language models into intelligent applications.",
+  "capabilities": [
+    "Text Generation",
+    "LLM Integration",
+    "AI Assistants"
+  ],
+  "application": "Used to generate customer-specific retention recommendations."
+},
+{
+  "name": "OpenAI API",
+  "category": "genai",
+  "symbol": "AI",
+  "color": "#34d399",
+  "description": "Integrating OpenAI models into Python applications.",
+  "capabilities": [
+    "GPT-5-mini",
+    "Responses API",
+    "API Integration"
+  ],
+  "application": "Powers the AI chatbot and personalized retention reports."
+},
+{
+  "name": "Prompt Engineering",
+  "category": "genai",
+  "symbol": "PE",
+  "color": "#f472b6",
+  "description": "Designing structured prompts for relevant AI responses.",
+  "capabilities": [
+    "Context Design",
+    "Instructions",
+    "Grounded Responses"
+  ],
+  "application": "Used to combine customer predictions, SHAP explanations and business policies."
+},
+{
+  "name": "Retrieval-Augmented Generation",
+  "category": "rag",
+  "symbol": "RAG",
+  "color": "#60a5fa",
+  "description": "Combining information retrieval with language model generation.",
+  "capabilities": [
+    "Knowledge Retrieval",
+    "Context Injection",
+    "Grounding"
+  ],
+  "application": "Retrieves business knowledge to support customer retention recommendations."
+},
+{
+  "name": "ChromaDB",
+  "category": "rag",
+  "symbol": "DB",
+  "color": "#facc15",
+  "description": "Storing and retrieving vector representations of documents.",
+  "capabilities": [
+    "Vector Storage",
+    "Collections",
+    "Similarity Search"
+  ],
+  "application": "Stores and retrieves knowledge for the customer intelligence chatbot."
+},
+{
+  "name": "Text Embeddings",
+  "category": "rag",
+  "symbol": "EM",
+  "color": "#22d3ee",
+  "description": "Converting text into numerical vector representations.",
+  "capabilities": [
+    "OpenAI Embeddings",
+    "Vector Representations",
+    "Similarity"
+  ],
+  "application": "Uses text-embedding-3-small for knowledge retrieval."
+},
+{
+  "name": "Semantic Search",
+  "category": "rag",
+  "symbol": "SS",
+  "color": "#818cf8",
+  "description": "Retrieving information based on semantic relevance.",
+  "capabilities": [
+    "Vector Queries",
+    "Top-K Retrieval",
+    "Context Retrieval"
+  ],
+  "application": "Finds relevant business knowledge for customer-specific AI responses."
+},
+{
+  "name": "SHAP",
+  "category": "xai",
+  "symbol": "SH",
+  "color": "#fb7185",
+  "description": "Explaining machine learning predictions using feature contributions.",
+  "capabilities": [
+    "Feature Attribution",
+    "Local Explanations",
+    "Model Interpretation"
+  ],
+  "application": "Explains the factors contributing to individual customer churn predictions."
+},
+{
+  "name": "XGBoost",
+  "category": "ai",
+  "symbol": "XGB",
+  "color": "#fb923c",
+  "description": "Gradient boosting for structured data prediction.",
+  "capabilities": [
+    "Boosting",
+    "Classification",
+    "Model Evaluation"
+  ],
+  "application": "Supports experimentation with predictive machine learning models."
+},
+{
+  "name": "Streamlit",
+  "category": "tools",
+  "symbol": "ST",
+  "color": "#ff6262",
+  "description": "Building interactive Python-based AI and data applications.",
+  "capabilities": [
+    "Interactive UI",
+    "Session State",
+    "Caching"
+  ],
+  "application": "Used to build and deploy the AI Customer Intelligence System."
+},
+{
+  "name": "Plotly",
+  "category": "tools",
+  "symbol": "PL",
+  "color": "#a78bfa",
+  "description": "Creating interactive analytical visualizations.",
+  "capabilities": [
+    "Interactive Charts",
+    "Dashboards",
+    "Histograms"
+  ],
+  "application": "Visualizes customer churn probabilities and risk distributions."
+},
+{
+  "name": "SQLite",
+  "category": "analytics",
+  "symbol": "DB",
+  "color": "#38bdf8",
+  "description": "Managing and querying lightweight relational databases.",
+  "capabilities": [
+    "SQL Queries",
+    "CTEs",
+    "Window Functions"
+  ],
+  "application": "Used for SQL-based customer churn analysis and segmentation."
+},
+{
+  "name": "DAX",
+  "category": "analytics",
+  "symbol": "DX",
+  "color": "#facc15",
+  "description": "Creating analytical measures in Power BI.",
+  "capabilities": [
+    "Measures",
+    "KPIs",
+    "Calculated Columns"
+  ],
+  "application": "Supports customer churn and retention dashboard metrics."
+},
+{
+  "name": "Vercel",
+  "category": "tools",
+  "symbol": "V",
+  "color": "#e2e8f0",
+  "description": "Deploying modern frontend web applications.",
+  "capabilities": [
+    "Web Deployment",
+    "Production Builds",
+    "Git Integration"
+  ],
+  "application": "Used to host my React portfolio website."
+},
 ];
 
 const focusAreas = [
   {
     icon: BrainCircuit,
-    title: "AI Engineering",
+    title: "AI & Generative AI",
     description:
-      "Predictive modeling and intelligent applications.",
+      "Machine learning, LLMs, RAG and explainable AI applications.",
   },
   {
     icon: Database,
@@ -223,9 +409,9 @@ const focusAreas = [
   },
   {
     icon: Code2,
-    title: "Development",
+    title: "AI Application Development",
     description:
-      "Programming and practical software solutions.",
+      "OpenAI APIs, vector databases, Streamlit and application deployment.",
   },
 ];
 
@@ -253,7 +439,7 @@ const workflow = [
   {
     number: "05",
     title: "Visualization",
-    detail: "Communicate useful insights",
+    detail: "Explain predictions and communicate insights",
   },
 ];
 
@@ -446,7 +632,7 @@ export default function Skills() {
         >
           <div className="skills-small-label">
             <Workflow size={18} />
-            MY DATA PROJECT WORKFLOW
+            MY AI & DATA PROJECT WORKFLOW
           </div>
 
           <h3>
@@ -484,8 +670,7 @@ export default function Skills() {
             <h3>Learning. Building. Improving.</h3>
 
             <p>
-              Strengthening my AI, machine learning,
-              and analytics skills through practical projects.
+              Building practical solutions with Generative AI, machine learning, RAG and data analytics.
             </p>
           </div>
 

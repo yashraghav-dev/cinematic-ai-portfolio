@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local backup files
+*.bak
+
+# Local backup files
+*.bak

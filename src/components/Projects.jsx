@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import {
@@ -11,6 +10,11 @@ import {
   Layers3,
   CheckCircle2,
   ExternalLink,
+  Sparkles,
+  BarChart3,
+  MessageSquare,
+  FileText,
+  Globe,
 } from "lucide-react";
 
 import "./Projects.css";
@@ -19,38 +23,119 @@ const projects = [
   {
     id: 1,
     number: "01",
-    category: "MACHINE LEARNING",
-    title: "AI Customer Churn Prediction",
+    category: "GENERATIVE AI & MACHINE LEARNING",
+    title: "AI Customer Intelligence System",
     image: "/Projects/churn.jpg",
     icon: BrainCircuit,
+    featured: true,
 
     description:
-      "Analyzing customer behavior and developing predictive models to identify customers at risk of leaving a service.",
+      "An end-to-end AI-powered customer intelligence platform integrating Machine Learning, Large Language Models, Retrieval-Augmented Generation, Explainable AI, and Business Intelligence to predict customer churn and generate personalized retention strategies.",
 
     technologies: [
       "Python",
+      "Scikit-learn",
+      "OpenAI GPT-5-mini",
+      "LLM",
+      "Generative AI",
+      "RAG",
+      "ChromaDB",
+      "SHAP",
+      "Streamlit",
+      "Plotly",
+      "SQL",
+      "SQLite",
+      "Power BI",
+      "DAX",
       "Pandas",
       "NumPy",
-      "Scikit-learn",
-      "EDA",
-      "Matplotlib",
+    ],
+
+    metrics: [
+      { value: "7,043", label: "Customer Records" },
+      { value: "80.55%", label: "Model Accuracy" },
+      { value: "84.20%", label: "ROC-AUC" },
+      { value: "19", label: "Model Features" },
+    ],
+
+    features: [
+      {
+        icon: BrainCircuit,
+        title: "Churn Prediction",
+        description:
+          "Customer-level churn probability and risk classification using machine learning.",
+      },
+      {
+        icon: BarChart3,
+        title: "Explainable AI",
+        description:
+          "SHAP-based explanations identifying the factors influencing individual predictions.",
+      },
+      {
+        icon: Sparkles,
+        title: "Generative AI",
+        description:
+          "OpenAI GPT-5-mini generates contextual insights and personalized recommendations.",
+      },
+      {
+        icon: Database,
+        title: "RAG & Vector Database",
+        description:
+          "ChromaDB retrieves relevant business knowledge using semantic similarity.",
+      },
+      {
+        icon: MessageSquare,
+        title: "AI Customer Chatbot",
+        description:
+          "Interactive customer-specific conversations grounded in predictions and retrieved knowledge.",
+      },
+      {
+        icon: FileText,
+        title: "AI Retention Reports",
+        description:
+          "Personalized customer retention recommendations with downloadable PDF reports.",
+      },
+      {
+        icon: BarChart3,
+        title: "Business Intelligence",
+        description:
+          "Interactive Power BI dashboards for churn trends, customer segmentation, and risk analysis.",
+      },
+      {
+        icon: Database,
+        title: "SQL Analytics",
+        description:
+          "SQLite-based customer analysis using aggregations, CTEs, window functions, and segmentation.",
+      },
     ],
 
     problem:
-      "Customer churn can affect business revenue and customer retention. This project explores customer characteristics and service usage to understand why customers leave.",
+      "Customer churn creates revenue loss and increases customer acquisition costs. Traditional predictive models identify high-risk customers but often lack explainability, contextual business knowledge, and actionable retention recommendations.",
 
     approach: [
-      "Clean and preprocess customer records",
-      "Perform exploratory data analysis",
-      "Explore contract, tenure, and service patterns",
-      "Prepare features for predictive modeling",
-      "Evaluate models using suitable classification metrics",
+      "Clean and preprocess 7,043 telecommunications customer records",
+      "Perform exploratory data analysis and SQL-based customer segmentation",
+      "Engineer features and evaluate machine learning classification models",
+      "Predict individual customer churn probabilities",
+      "Explain model predictions using SHAP",
+      "Create a business knowledge base for retention strategies",
+      "Generate embeddings and store knowledge in ChromaDB",
+      "Retrieve relevant context using Retrieval-Augmented Generation",
+      "Integrate OpenAI GPT-5-mini for contextual AI responses",
+      "Develop an interactive customer intelligence chatbot",
+      "Generate personalized downloadable PDF retention reports",
+      "Implement background processing and caching",
+      "Develop Power BI dashboards and deploy the Streamlit application",
     ],
 
     outcome:
-      "Designed to identify churn-related patterns and support data-driven customer retention decisions.",
+      "An integrated AI customer intelligence application that combines predictive analytics, explainable machine learning, business knowledge retrieval, and generative AI to support evidence-based customer retention decisions.",
 
-    github:"https://github.com/yashraghav-dev/AI-Customer-Churn-Prediction",
+    github:
+      "https://github.com/yashraghav-dev/AI-Customer-Churn-Prediction",
+
+    demo:
+      "https://ai-customer-churn-prediction-w8adnctn8nhfqk6drenbxt.streamlit.app/",
   },
 
   {
@@ -71,7 +156,12 @@ const projects = [
       "Predictive Modeling",
       "AI",
     ],
-
+    metrics: [
+      { value: "ML", label: "Machine Learning" },
+      { value: "AI", label: "Healthcare AI" },
+      { value: "EDA", label: "Data Analysis" },
+      { value: "DL", label: "Deep Learning" },
+    ],
     problem:
       "This project investigates how artificial intelligence and machine learning can support the analysis of lung cancer-related data.",
 
@@ -86,7 +176,8 @@ const projects = [
     outcome:
       "A learning-focused predictive AI project exploring the application of machine learning to healthcare-related data. Not a clinical diagnostic tool.",
 
-    github:"https://github.com/yashraghav-dev/Lung-cancer-detection",
+    github:
+      "https://github.com/yashraghav-dev/Lung-cancer-detection",
   },
 ];
 
@@ -97,8 +188,10 @@ function ProjectCard({ project }) {
   const Icon = project.icon;
 
   return (
-    <article className="premium-project-card">
-
+    <article
+      className={`premium-project-card ${project.featured ? "flagship-project" : ""
+        }`}
+    >
       {/* PROJECT IMAGE */}
       <div className="premium-project-visual">
         {!imageFailed ? (
@@ -121,6 +214,13 @@ function ProjectCard({ project }) {
           PROJECT {project.number}
         </span>
 
+        {project.featured && (
+          <span className="flagship-badge">
+            <Sparkles size={14} />
+            FLAGSHIP PROJECT
+          </span>
+        )}
+
         <div className="premium-project-visual-icon">
           <Icon size={26} />
         </div>
@@ -128,7 +228,6 @@ function ProjectCard({ project }) {
 
       {/* PROJECT CONTENT */}
       <div className="premium-project-content">
-
         <div className="premium-project-category">
           <Icon size={16} />
           <span>{project.category}</span>
@@ -140,6 +239,21 @@ function ProjectCard({ project }) {
           {project.description}
         </p>
 
+        {/* PROJECT METRICS */}
+        {project.metrics && (
+          <div className="project-metrics-grid">
+            {project.metrics.map((metric) => (
+              <div
+                className="project-metric"
+                key={metric.label}
+              >
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* TECHNOLOGIES */}
         <div className="premium-project-technologies">
           {project.technologies.map((technology) => (
@@ -149,14 +263,15 @@ function ProjectCard({ project }) {
           ))}
         </div>
 
-        {/* BUTTONS */}
+        {/* ACTION BUTTONS */}
         <div className="premium-project-actions">
-
           <button
             type="button"
             className="premium-project-details-btn"
             aria-expanded={expanded}
-            onClick={() => setExpanded((previous) => !previous)}
+            onClick={() =>
+              setExpanded((previous) => !previous)
+            }
           >
             {expanded ? "Hide Details" : "View Details"}
 
@@ -166,46 +281,41 @@ function ProjectCard({ project }) {
             />
           </button>
 
-          {/* {project.github ? (
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="premium-project-demo"
+            >
+              <Globe size={16} />
+              Live Demo
+              <ArrowUpRight size={15} />
+            </a>
+          )}
+
+          {project.github ? (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="premium-project-github"
             >
-              <ExternalLink size={17} />
-              GitHub
-              <ArrowUpRight size={15} />
+              View on GitHub
+              <ExternalLink size={16} />
             </a>
           ) : (
             <span className="premium-project-coming-soon">
-              <ExternalLink size={15} />
-              Repository coming soon
+              Repository link unavailable
             </span>
-          )} */}
-          {project.github ? (
-  <a
-    href={project.github}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="premium-project-github"
-  >
-    View on GitHub
-    <ExternalLink size={16} />
-  </a>
-) : (
-  <span className="premium-project-coming-soon">
-    Repository link unavailable
-  </span>
-)}
-
+          )}
         </div>
 
-        {/* EXPANDABLE PROJECT DETAILS */}
+        {/* EXPANDABLE DETAILS */}
         {expanded && (
           <div className="premium-project-expanded">
 
-            {/* PROBLEM */}
+            {/* PROBLEM STATEMENT */}
             <div className="premium-project-detail">
               <div className="premium-project-detail-title">
                 <Target size={17} />
@@ -215,7 +325,38 @@ function ProjectCard({ project }) {
               <p>{project.problem}</p>
             </div>
 
-            {/* WORKFLOW */}
+            {/* KEY FEATURES */}
+            {project.features && (
+              <div className="premium-project-detail">
+                <div className="premium-project-detail-title">
+                  <Sparkles size={17} />
+                  <h4>Key Features</h4>
+                </div>
+
+                <div className="project-features-grid">
+                  {project.features.map((feature) => {
+                    const FeatureIcon = feature.icon;
+
+                    return (
+                      <div
+                        className="project-feature"
+                        key={feature.title}
+                      >
+                        <div className="project-feature-icon">
+                          <FeatureIcon size={21} />
+                        </div>
+
+                        <h5>{feature.title}</h5>
+
+                        <p>{feature.description}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* PROJECT WORKFLOW */}
             <div className="premium-project-detail">
               <div className="premium-project-detail-title">
                 <Layers3 size={17} />
@@ -232,11 +373,11 @@ function ProjectCard({ project }) {
               </ul>
             </div>
 
-            {/* OBJECTIVE */}
+            {/* PROJECT OUTCOME */}
             <div className="premium-project-detail">
               <div className="premium-project-detail-title">
                 <Database size={17} />
-                <h4>Project Objective</h4>
+                <h4>Project Outcome</h4>
               </div>
 
               <p>{project.outcome}</p>
@@ -244,7 +385,6 @@ function ProjectCard({ project }) {
 
           </div>
         )}
-
       </div>
     </article>
   );
@@ -260,7 +400,6 @@ export default function Projects() {
 
         {/* SECTION HEADING */}
         <div className="premium-projects-heading">
-
           <div className="premium-projects-eyebrow">
             <span className="premium-projects-line" />
             03 / SELECTED WORK
@@ -271,11 +410,11 @@ export default function Projects() {
           </h2>
 
           <p>
-            Exploring intelligent solutions through machine
-            learning, predictive analytics, and data-driven
-            innovation.
+            Building intelligent, explainable, and data-driven
+            solutions through Generative AI, Large Language
+            Models, Retrieval-Augmented Generation, Machine
+            Learning, and Business Intelligence.
           </p>
-
         </div>
 
         {/* PROJECT CARDS */}
