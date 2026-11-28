@@ -76,8 +76,17 @@ function App() {
             YASH <span>RAGHAV</span>
           </h1>
 
-          <h2>
+          {/* <h2>
             AI ENGINEER <span>/</span>
+            <br />
+            DATA SCIENTIST <span>/</span>
+            <br />
+            DATA ANALYST
+          </h2> */}
+          <h2>
+            AI / ML ENGINEER <span>/</span>
+            <br />
+            GENERATIVE AI <span>/</span>
             <br />
             DATA SCIENTIST <span>/</span>
             <br />
@@ -85,40 +94,25 @@ function App() {
           </h2>
 
           <p className="description">
-            Building intelligent AI solutions, uncovering
-            meaningful insights from data, and transforming
-            complex problems into impactful innovations.
+            Building intelligent AI solutions using Machine Learning,
+            Large Language Models (LLMs), Retrieval-Augmented
+            Generation (RAG), Explainable AI, and Data Analytics
+            to solve real-world business problems.
           </p>
 
-          {/* <div className="hero-buttons">
+          <div className="hero-buttons">
             <a href="#projects" className="primary-btn">
               Explore My Work <ArrowUpRight size={18} />
             </a>
 
-          <a
-  href="/resume.pdf"
-  download="Yash_Raghav_Resume.pdf"
-  className="secondary-btn"
->
-  Download Resume
-</a>
-   Download Resume <Download size={17} />
-  </a>
-          </div> */}
-          
-<div className="hero-buttons">
-  <a href="#projects" className="primary-btn">
-    Explore My Work <ArrowUpRight size={18} />
-  </a>
 
-
-<a
-  href="/YASH%20RAGHAV%20RESUME.pdf"
-  download="Yash_Raghav_Resume.pdf"
->
-  Download Resume
-</a>
-</div>
+            <a
+              href="/YASH%20RAGHAV%20RESUME.pdf"
+              download="Yash_Raghav_Resume.pdf"
+            >
+              Download Resume
+            </a>
+          </div>
 
 
           <div className="socials">

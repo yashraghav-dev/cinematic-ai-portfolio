@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   BrainCircuit,
@@ -15,30 +14,30 @@ import "./About.css";
 const expertise = [
   {
     icon: BrainCircuit,
-    title: "AI Engineering",
+    title: "AI & Generative AI",
     description:
-      "Developing intelligent solutions using machine learning, predictive models, and AI technologies.",
+      "Building intelligent applications using LLMs, RAG, machine learning, vector databases and Explainable AI.",
     number: "01",
   },
   {
     icon: Database,
     title: "Data Science",
     description:
-      "Exploring datasets, applying statistics, and building models that reveal meaningful patterns.",
+      "Applying statistics, feature engineering, predictive modeling and model evaluation to solve complex problems.",
     number: "02",
   },
   {
     icon: BarChart3,
-    title: "Data Analytics",
+    title: "Data Analytics & BI",
     description:
-      "Transforming raw data into actionable insights using SQL, Python, Excel, and Power BI.",
+      "Transforming complex datasets into actionable business insights using SQL, Python, Excel, Power BI and DAX.",
     number: "03",
   },
   {
     icon: Code2,
-    title: "Development",
+    title: "AI Application Development",
     description:
-      "Building practical applications and integrating data-driven solutions into real-world projects.",
+      "Developing end-to-end AI applications with OpenAI APIs, ChromaDB, Streamlit and interactive interfaces.",
     number: "04",
   },
 ];
@@ -46,14 +45,22 @@ const expertise = [
 const technologies = [
   "Python",
   "SQL",
+  "Machine Learning",
+  "Generative AI",
+  "LLMs",
+  "RAG",
+  "OpenAI API",
+  "ChromaDB",
+  "SHAP",
+  "Scikit-learn",
   "Power BI",
-  "Excel",
+  "DAX",
+  "Streamlit",
   "Pandas",
   "NumPy",
-  "Machine Learning",
   "Statistics",
-  "EDA",
-  "Data Visualization",
+  "Excel",
+  "Git & GitHub",
 ];
 
 const fadeUp = {
@@ -86,7 +93,7 @@ function About() {
 
           <p>
             Driven by curiosity. Powered by data.
-            Focused on intelligent solutions.
+            Focused on building intelligent AI solutions.
           </p>
         </motion.div>
 
@@ -110,31 +117,36 @@ function About() {
               <span>Intelligence.</span>
             </h3>
 
-              <p>
-  I'm Yash Raghav, a Computer Science and Data
-  Science graduate passionate about Artificial
-  Intelligence, Machine Learning, and Data Analytics.
-  I focus on transforming complex data into
-  intelligent, practical solutions.
-</p>
- 
-
             <p>
-              I work with Python, SQL, Power BI, and
-              machine learning techniques to explore
-              complex datasets, develop predictive
-              solutions, and communicate meaningful
-              business insights.
+              I'm Yash Raghav, a Computer Science and
+              Data Science graduate passionate about
+              Artificial Intelligence, Machine Learning,
+              Generative AI and Data Analytics.
             </p>
 
             <p>
-              <p>
-  My project experience includes AI Customer
-  Churn Prediction and Lung Cancer Detection,
-  where I apply machine learning, data analysis,
-  and predictive modeling techniques to solve
-  real-world problems.
-</p>
+              I build end-to-end AI applications that
+              integrate predictive modeling, Large
+              Language Models (LLMs), Retrieval-Augmented
+              Generation (RAG), vector databases and
+              Explainable AI.
+            </p>
+
+            <p>
+              My flagship project, the AI Customer
+              Intelligence System, combines Machine
+              Learning, OpenAI GPT-5-mini, SHAP,
+              ChromaDB, SQL, Power BI and Streamlit
+              to predict customer churn, explain risk
+              factors and generate personalized
+              retention recommendations.
+            </p>
+
+            <p>
+              My goal is to transform complex data into
+              practical, intelligent and explainable
+              solutions that support real-world
+              business decisions.
             </p>
 
             <div className="about-education">
@@ -144,13 +156,18 @@ function About() {
 
               <div>
                 <strong>
-                  Computer Science & Data Science
+                  B.Tech — Computer Science & Data Science
                 </strong>
-                <span>Graduate • Academic Background</span>
+                <span>
+                  ABES Engineering College | 2026 Graduate
+                </span>
               </div>
             </div>
 
-            <a href="#projects" className="about-project-link">
+            <a
+              href="#projects"
+              className="about-project-link"
+            >
               Explore My Projects
               <ArrowUpRight size={18} />
             </a>
@@ -166,7 +183,10 @@ function About() {
                   key={item.title}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{
+                    once: true,
+                    amount: 0.15,
+                  }}
                   transition={{
                     duration: 0.55,
                     delay: index * 0.1,
@@ -180,10 +200,12 @@ function About() {
                     <div className="about-card-icon">
                       <Icon size={25} />
                     </div>
+
                     <span>{item.number}</span>
                   </div>
 
                   <h4>{item.title}</h4>
+
                   <p>{item.description}</p>
 
                   <div className="about-card-accent" />
@@ -202,6 +224,7 @@ function About() {
         >
           <div className="about-tech-heading">
             <span>TECHNOLOGIES I WORK WITH</span>
+
             <span className="about-tech-decoration">
               CORE TOOLKIT
             </span>
@@ -209,7 +232,10 @@ function About() {
 
           <div className="about-tech-tags">
             {technologies.map((technology) => (
-              <span key={technology} className="about-tech-tag">
+              <span
+                key={technology}
+                className="about-tech-tag"
+              >
                 {technology}
               </span>
             ))}

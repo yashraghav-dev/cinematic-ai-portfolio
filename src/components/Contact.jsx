@@ -109,9 +109,7 @@ ${formData.message}`
   LET'S CONNECT.
 </h2>
 <p>
-            Have an exciting opportunity or project idea?
-            Let's collaborate and create intelligent solutions
-            using AI, Machine Learning, and Data Analytics.
+            Have an exciting opportunity or project idea? Let's collaborate and build intelligent solutions using Generative AI, Machine Learning, and Data Science.
           </p>
         </div>
 
@@ -128,10 +126,7 @@ ${formData.message}`
             </h3>
 
             <p className="portfolio-contact-description">
-              I'm interested in AI Engineering, Data Science,
-              and Data Analyst opportunities. Whether you have
-              a role, collaboration, or project in mind,
-              feel free to get in touch.
+              I'm open to opportunities in AI/ML Engineering, Generative AI, Data Science, Data Analytics, and Business Intelligence. Whether you are hiring, exploring a collaboration, or building an AI-powered solution, I'd love to connect.
             </p>
 
             <div className="portfolio-contact-links">
@@ -207,7 +202,7 @@ ${formData.message}`
 
             <div className="portfolio-contact-bottom-note">
               <Sparkles size={17} />
-              Building the future with AI and Data.
+              Building intelligent, explainable and data-driven solutions.
             </div>
           </div>
 
@@ -224,7 +219,7 @@ ${formData.message}`
             </div>
 
             <p className="portfolio-form-description">
-              Share your opportunity or project details below.
+              Let's discuss career opportunities, AI projects, and collaborations.
             </p>
 
             <form onSubmit={handleSubmit}>
@@ -268,7 +263,7 @@ ${formData.message}`
                   id="contact-subject"
                   type="text"
                   name="subject"
-                  placeholder="Project or job opportunity"
+                  placeholder="Job opportunity, AI project or collaboration"
                   value={formData.subject}
                   onChange={handleChange}
                   required
@@ -309,9 +304,9 @@ ${formData.message}`
         <footer className="portfolio-contact-footer">
           <div>
             <strong>
-              AI ENGINEER · DATA SCIENTIST · DATA ANALYST
+              AI/ML · GENERATIVE AI · DATA SCIENCE · DATA ANALYTICS
             </strong>
-            <p>Designed and developed with React.</p>
+            <p>Designed and developed with React | AI & Data Portfolio.</p>
           </div>
 
           <a href="#home" className="portfolio-back-top">
