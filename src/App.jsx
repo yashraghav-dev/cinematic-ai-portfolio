@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import Skills from "./components/Skills";
 import About from "./components/About";
@@ -6,7 +7,6 @@ import Contact from "./components/Contact";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Download,
   Menu,
   X,
 } from "lucide-react";
@@ -76,13 +76,6 @@ function App() {
             YASH <span>RAGHAV</span>
           </h1>
 
-          {/* <h2>
-            AI ENGINEER <span>/</span>
-            <br />
-            DATA SCIENTIST <span>/</span>
-            <br />
-            DATA ANALYST
-          </h2> */}
           <h2>
             AI / ML ENGINEER <span>/</span>
             <br />
@@ -104,16 +97,7 @@ function App() {
             <a href="#projects" className="primary-btn">
               Explore My Work <ArrowUpRight size={18} />
             </a>
-
-
-            <a
-              href="/YASH%20RAGHAV%20RESUME.pdf"
-              download="Yash_Raghav_Resume.pdf"
-            >
-              Download Resume
-            </a>
           </div>
-
 
           <div className="socials">
             <a
